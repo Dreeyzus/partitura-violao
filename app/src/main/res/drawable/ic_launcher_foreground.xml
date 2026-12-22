@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 5 minimalist staff lines -->
+    <path android:fillColor="#40F5F5F7" android:pathData="M24,38h60v1.8h-60z" />
+    <path android:fillColor="#40F5F5F7" android:pathData="M24,46h60v1.8h-60z" />
+    <path android:fillColor="#55F5F5F7" android:pathData="M24,54h60v1.8h-60z" />
+    <path android:fillColor="#40F5F5F7" android:pathData="M24,62h60v1.8h-60z" />
+    <path android:fillColor="#40F5F5F7" android:pathData="M24,70h60v1.8h-60z" />
+
+    <!-- Minimalist beamed eighth-note pair in Apple green & off-white -->
+    <path
+        android:fillColor="#30D158"
+        android:pathData="M44,58 C44,54.6 47.2,52.2 51.0,52.8 C53.6,53.2 55.2,55.2 54.8,57.8 C54.4,60.7 51.0,63.0 47.4,62.4 C45.2,62.0 44,60.2 44,58 Z" />
+    <path
+        android:fillColor="#30D158"
+        android:pathData="M53.0,32h3.0v26h-3.0z" />
+
+    <path
+        android:fillColor="#F5F5F7"
+        android:pathData="M62,53 C62,49.6 65.2,47.2 69.0,47.8 C71.6,48.2 73.2,50.2 72.8,52.8 C72.4,55.7 69.0,58.0 65.4,57.4 C63.2,57.0 62,55.2 62,53 Z" />
+    <path
+        android:fillColor="#F5F5F7"
+        android:pathData="M71.0,28h3.0v25h-3.0z" />
+
+    <!-- Connecting beam -->
+    <path
+        android:fillColor="#30D158"
+        android:pathData="M53.0,31.5 L74.0,26.8 L74.0,31.4 L53.0,36.1 Z" />
+</vector>
