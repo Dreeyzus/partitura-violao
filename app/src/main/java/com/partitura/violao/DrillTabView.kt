@@ -131,8 +131,8 @@ class DrillTabView(
         }
         micActive = true
         registerMicCallbacks(
-            onPitch = { freq, _, isOnset -> handler.post { handlePitch(freq, isOnset) } },
-            onSilence = {}
+            { freq, _, isOnset -> handler.post { handlePitch(freq, isOnset) } },
+            {}
         )
         startMicEngine()
     }

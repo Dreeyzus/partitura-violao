@@ -149,9 +149,9 @@ class ScoreCanvasView @JvmOverloads constructor(
     }
 
     private fun computeLayout(totalWidth: Int): Int {
-        val sc = score ?: return dp(if (singleLineMode) 138f else 120f)
+        val sc = score ?: return dp(if (singleLineMode) 138f else 120f).toInt()
         val n = sc.measures.size
-        if (n == 0) return dp(120f)
+        if (n == 0) return dp(120f).toInt()
 
         val w = max(totalWidth, dp(280f).toInt()).toFloat()
         val usableW = w - padSide * 2f

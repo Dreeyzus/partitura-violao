@@ -55,6 +55,7 @@ class ScoreStudioView(
     private var targetMeasureIdx = 0
     private var targetV1Idx = 0
     private var lastHitMs = 0L
+    private var lastMatchedMidi = -1
 
     private lateinit var playBtn: TextView
     private lateinit var micBtn: TextView
@@ -150,7 +151,7 @@ class ScoreStudioView(
             this.score = this@ScoreStudioView.score
             showHarmony = this@ScoreStudioView.showHarmony
             showHints = this@ScoreStudioView.showHints
-            highlightBaixaria = score.category == "Choro"
+            highlightBaixaria = this@ScoreStudioView.score.category == "Choro"
             onMeasureTap = { idx -> handleMeasureTap(idx) }
         }
         val scoreWrap = LinearLayout(ctx).apply {
@@ -162,7 +163,7 @@ class ScoreStudioView(
             setBackgroundColor(colors.surface)
             isVerticalScrollBarEnabled = true
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, 0, 1f)
-            addView(scoreWrap, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
+            addView(scoreWrap, android.widget.FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         }
         addView(scrollView)
 
@@ -408,13 +409,14 @@ class ScoreStudioView(
             micFollowMode = true
             targetMeasureIdx = if (loopStart >= 0) loopStart else 0
             targetV1Idx = 0
+            lastMatchedMidi = -1
             advanceToNextPlayableEvent()
             updateHintForCurrentTarget()
-            micBtn.text = "● Afinando nota"
+            micBtn.text = "■ Parar Mic"
             UiKit.styleChip(context, micBtn, colors, true, colors.accent, colors.bg)
             registerMicCallbacks(
-                onPitch = { freq, _, _ -> handler.post { handleMicPitch(freq) } },
-                onSilence = {}
+                { freq, _, isOnset -> handler.post { handleMicPitch(freq, isOnset) } },
+                {}
             )
             startMicEngine()
         }
@@ -442,7 +444,7 @@ class ScoreStudioView(
         scrollView.smoothScrollTo(0, scoreView.getMeasureY(targetMeasureIdx))
     }
 
-    private fun handleMicPitch(freq: Float) {
+    private fun handleMicPitch(freq: Float, isOnset: Boolean) {
         if (!micFollowMode) return
         val now = System.currentTimeMillis()
         if (now - lastHitMs < 240L) return
@@ -450,9 +452,12 @@ class ScoreStudioView(
         val ev = bar.v1.getOrNull(targetV1Idx) ?: return
         if (ev.isRest) return
         val detected = MusicTheory.freqToNearestMidi(freq)
+        val sameNoteLatch = (detected == lastMatchedMidi && !isOnset && now - lastHitMs < 750L)
+        if (sameNoteLatch) return
         val matched = ev.midis.any { m -> m == detected || kotlin.math.abs(MusicTheory.centsFromMidi(freq, m)) <= 38f }
         if (matched) {
             lastHitMs = now
+            lastMatchedMidi = detected
             scoreView.hitFlashActive = true
             progress.recordSrsAttempt(ev.topMidi, true, 900L)
             handler.postDelayed({
